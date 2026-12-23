@@ -739,8 +739,8 @@ body.is-open .hero__content > *:nth-child(7) { animation-delay: 1.05s; }
 .hero__welcome-line { width: 26px; height: 1px; background: rgba(217, 184, 120, .6); }
 .hero__script {
   margin-top: .75rem;
-  font-family: var(--font-body);
-  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 3.6vw, 2.4rem);
   line-height: 1.25;
   color: var(--gold-300);
   text-shadow: 0 3px 22px rgba(0, 0, 0, .55);
@@ -1050,7 +1050,7 @@ body.is-open .hero__content > *:nth-child(7) { animation-delay: 1.05s; }
 }
 .couple-card__body { padding-top: 1.6rem; }
 .couple-card__script {
-  font-family: var(--font-display);
+  font-family: var(--font-script);
   font-size: clamp(3rem, 5.4vw, 3.8rem);
   line-height: 1.1;
   color: var(--gold-700);
@@ -2414,7 +2414,7 @@ body.is-open .hero__content > *:nth-child(7) { animation-delay: 1.05s; }
   color: rgba(251, 246, 238, .55);
 }
 .closing__names {
-  font-family: var(--font-display);
+  font-family: var(--font-script);
   font-size: clamp(2.9rem, 5.4vw, 3.9rem);
   line-height: 1.15;
   color: var(--gold-300);
@@ -2723,6 +2723,56 @@ html.js .reveal--d1 { --rd: .12s; }
 html.js .reveal--d2 { --rd: .22s; }
 html.js .reveal--d3 { --rd: .32s; }
 html.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover.is-leaving {
+    animation: liftCover .95s cubic-bezier(.65, 0, .25, 1) both;
+    transition: visibility 0s linear .95s;
+  }
+  .cover.is-leaving .cover__card {
+    animation: farewell .55s ease-in both;
+  }
+
+  .section-head.is-visible .orn-divider {
+    animation: unfoldOrnament .85s var(--ease-out) .18s backwards;
+  }
+
+  .couple-card.is-visible .couple-card__photo img,
+  .event-card.is-visible .event-card__media img {
+    animation: portraitSettle 1.15s var(--ease-out) var(--rd, 0s) backwards;
+  }
+  .couple-card.is-visible .couple-card__script {
+    animation: revealSignature .85s ease-out calc(.2s + var(--rd, 0s)) backwards;
+  }
+
+  .timeline__item.is-visible .timeline__dot svg {
+    animation: sakuraBloom .8s var(--ease-out) .12s backwards;
+  }
+}
+
+@keyframes liftCover {
+  from { opacity: 1; clip-path: inset(0); }
+  to { opacity: .75; clip-path: inset(0 0 100%); }
+}
+@keyframes farewell {
+  to { opacity: 0; transform: translateY(-1.5rem); }
+}
+@keyframes unfoldOrnament {
+  from { clip-path: inset(0 50%); }
+  to { clip-path: inset(0); }
+}
+@keyframes portraitSettle {
+  from { scale: 1.1; }
+  to { scale: 1; }
+}
+@keyframes revealSignature {
+  from { clip-path: inset(-.25em 100% -.25em 0); }
+  to { clip-path: inset(-.25em 0); }
+}
+@keyframes sakuraBloom {
+  from { opacity: 0; transform: rotate(-65deg) scale(.4); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
 
 .petal-field {
   position: fixed;
